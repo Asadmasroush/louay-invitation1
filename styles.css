@@ -1,0 +1,476 @@
+:root {
+  --green: #12382f;
+  --green-2: #1d5042;
+  --gold: #c7a45a;
+  --gold-light: #ead99d;
+  --cream: #fbf7ed;
+  --ink: #24342f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--ink);
+  background: #091f19;
+  font-family: "Tajawal", Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.invitation {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(231, 211, 149, 0.15), transparent 28%),
+    linear-gradient(145deg, #0d2a22 0%, #12382f 52%, #092219 100%);
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.11;
+  background-image:
+    linear-gradient(30deg, transparent 24%, var(--gold) 25%, var(--gold) 26%, transparent 27%, transparent 74%, var(--gold) 75%, var(--gold) 76%, transparent 77%),
+    linear-gradient(150deg, transparent 24%, var(--gold) 25%, var(--gold) 26%, transparent 27%, transparent 74%, var(--gold) 75%, var(--gold) 76%, transparent 77%);
+  background-size: 56px 98px;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.corner {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(199, 164, 90, 0.32);
+  transform: rotate(45deg);
+}
+
+.corner::before,
+.corner::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(199, 164, 90, 0.18);
+}
+
+.corner::after {
+  inset: 36px;
+  border-radius: 50%;
+}
+
+.corner-top {
+  top: -260px;
+  right: -180px;
+}
+
+.corner-bottom {
+  bottom: -260px;
+  left: -180px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(680px, 100%);
+  min-height: 820px;
+  padding: 55px 64px 48px;
+  text-align: center;
+  border: 1px solid rgba(199, 164, 90, 0.72);
+  outline: 8px solid rgba(251, 247, 237, 0.97);
+  outline-offset: -18px;
+  background:
+    linear-gradient(rgba(251, 247, 237, 0.94), rgba(251, 247, 237, 0.94)),
+    radial-gradient(circle, var(--gold) 1px, transparent 1px);
+  background-size: auto, 18px 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  pointer-events: none;
+  border: 1px solid rgba(199, 164, 90, 0.42);
+  clip-path: polygon(0 0, 18% 0, 18% 1px, 82% 1px, 82% 0, 100% 0, 100% 100%, 82% 100%, 82% calc(100% - 1px), 18% calc(100% - 1px), 18% 100%, 0 100%);
+}
+
+.ornament,
+.flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--gold);
+}
+
+.ornament {
+  margin-bottom: 18px;
+}
+
+.ornament span {
+  width: 62px;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.ornament span:last-child {
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.ornament b {
+  font-size: 12px;
+}
+
+.basmala {
+  margin: 0 0 22px;
+  color: var(--green);
+  font-family: "Aref Ruqaa", serif;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.4;
+}
+
+.title-block {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.flourish {
+  width: 170px;
+  height: 10px;
+  margin: auto;
+  border-top: 1px solid var(--gold);
+  border-radius: 50%;
+}
+
+.family,
+.invite,
+.wish {
+  margin: 8px 0;
+  color: #59655f;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+h1 {
+  margin: 2px 0 12px;
+  color: var(--green);
+  font-family: "Aref Ruqaa", serif;
+  font-size: clamp(38px, 8vw, 56px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.groom {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin: 17px 0 18px;
+}
+
+.groom span {
+  color: #69736f;
+  font-size: 16px;
+}
+
+.groom strong {
+  color: var(--green);
+  font-family: "Aref Ruqaa", serif;
+  font-size: clamp(52px, 10vw, 72px);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.details {
+  padding: 18px 24px;
+  border-top: 1px solid rgba(199, 164, 90, 0.5);
+  border-bottom: 1px solid rgba(199, 164, 90, 0.5);
+}
+
+.wish {
+  margin: 0 0 5px;
+  color: var(--ink);
+}
+
+.date {
+  direction: ltr;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  color: var(--green);
+  font-family: "Aref Ruqaa", serif;
+  font-size: clamp(38px, 7vw, 52px);
+  font-weight: 700;
+}
+
+.date i {
+  color: var(--gold);
+  font-family: serif;
+  font-size: 25px;
+  font-style: normal;
+}
+
+.time-place {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+  color: #4c5a54;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.time-place div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.time-place svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+.closing {
+  margin: 20px 0 2px;
+  color: #59655f;
+  font-size: 15px;
+}
+
+.welcome {
+  margin: 0 0 18px;
+  color: var(--green);
+  font-family: "Aref Ruqaa", serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.countdown {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(420px, 100%);
+  margin: 0 auto 20px;
+  border: 1px solid rgba(199, 164, 90, 0.48);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.countdown div {
+  display: grid;
+  min-height: 64px;
+  place-content: center;
+  border-right: 1px solid rgba(199, 164, 90, 0.38);
+}
+
+.countdown div:last-child {
+  border-right: 0;
+}
+
+.countdown strong {
+  color: var(--green);
+  font-family: "Aref Ruqaa", serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.countdown span {
+  margin-top: 5px;
+  color: #78827e;
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: rtl;
+}
+
+.actions button {
+  height: 42px;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.actions button:active {
+  transform: scale(0.97);
+}
+
+.primary,
+.secondary {
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.primary {
+  color: #fff;
+  background: var(--green);
+}
+
+.primary:hover {
+  background: var(--green-2);
+}
+
+.secondary {
+  color: var(--green);
+  border: 1px solid var(--gold) !important;
+  background: transparent;
+}
+
+.icon-button {
+  width: 42px;
+  color: var(--green);
+  border: 1px solid var(--gold) !important;
+  background: transparent;
+}
+
+.icon-button svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.toast {
+  position: fixed;
+  z-index: 5;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  padding: 11px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  color: #fff;
+  background: var(--green);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .invitation {
+    align-items: start;
+    padding: 18px 10px;
+  }
+
+  .corner {
+    display: none;
+  }
+
+  .card {
+    min-height: calc(100vh - 36px);
+    padding: 42px 18px 28px;
+    outline-width: 5px;
+    outline-offset: -10px;
+  }
+
+  .card::before {
+    inset: 18px;
+  }
+
+  .basmala {
+    margin-bottom: 12px;
+  }
+
+  .title-block {
+    margin-bottom: 17px;
+  }
+
+  .details {
+    padding: 12px 6px;
+  }
+
+  .groom {
+    margin: 12px 0;
+  }
+
+  .closing {
+    margin-top: 14px;
+  }
+
+  .welcome {
+    margin-bottom: 12px;
+  }
+
+  .countdown {
+    margin-bottom: 14px;
+  }
+
+  .countdown div {
+    min-height: 58px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .primary,
+  .secondary {
+    flex: 1;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .invitation {
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .pattern,
+  .corner,
+  .actions,
+  .toast {
+    display: none;
+  }
+
+  .card {
+    width: 100%;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+}
